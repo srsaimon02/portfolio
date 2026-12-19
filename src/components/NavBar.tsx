@@ -3,7 +3,7 @@ import Image from "next/image";
 const links = [
   { label: "Work", href: "#work" },
   { label: "Resume", href: "#resume" },
-  { label: "About", href: "#about" },
+  { label: "Story", href: "#story" },
 ];
 
 export default function NavBar() {
