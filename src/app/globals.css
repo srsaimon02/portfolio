@@ -5,6 +5,8 @@
   --color-paper: #f5f5f7;
   --color-brand-blue: #1a9cf0;
   --color-brand-red: #d62834;
+  --color-muted: #6e6e73;
+  --color-body: #424245;
 
   --animate-drift-a: drift-a 14s ease-in-out infinite alternate;
   --animate-drift-b: drift-b 17s ease-in-out infinite alternate;
@@ -21,8 +23,19 @@
   }
 }
 
+@utility glass {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.28));
+  backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 12px 36px rgba(0, 0, 0, 0.07);
+}
+
 html {
   scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 24px;
 }
 
 @media (prefers-reduced-motion: reduce) {
