@@ -46,7 +46,7 @@ export default function Projects() {
     "glass size-12 flex items-center justify-center rounded-full transition-opacity disabled:opacity-35 disabled:cursor-default cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
  
   return (
-    <section id="work" className="relative py-16 md:py-20">
+    <section id="projects" className="relative py-16 md:py-20">
       <div className="mx-auto w-[min(1200px,100%-40px)] flex flex-wrap justify-between items-end gap-6 mb-8 md:mb-10">
         <div>
           <h2 className="text-[clamp(40px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.03em]">Projects</h2>
