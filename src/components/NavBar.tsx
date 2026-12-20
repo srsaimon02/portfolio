@@ -4,7 +4,7 @@ import Link from "next/link";
 const links = [
   { label: "Projects", href: "/#projects" },
   { label: "Resume", href: "/#resume" },
-  { label: "About", href: "/#about" },
+  { label: "Story", href: "/#story" },
 ];
  
 export default function NavBar() {

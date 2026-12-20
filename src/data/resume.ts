@@ -42,7 +42,7 @@ export const story: Milestone[] = [
     title: "University",
     period: "2023 – 2025",
     text: "At the University of Nottingham I learned to think like an engineer. Every project taught me something new, every deadline " + 
-            "sharpened how I plan, and the biggest one, built with seven teammates, was named best project of the year.",
+            "sharpened how I plan. Lastly, a year long software engineering project for JCB that received an award for project of the year.",
   },
   {
     title: "A year out",
