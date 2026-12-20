@@ -18,14 +18,3 @@ export const skills: Skill[] = [
   { name: "C++", depth: "mid", x: 74.1, y: 69.8, icon: "cplusplus.svg" },
   { name: "Data structures", depth: "mid", x: 46.6, y: 84.0, icon: "databricks.svg" },
 ];
-
-export const links: [string, string][] = [
-  ["C", "C++"],
-  ["C", "Python"],
-  ["HTML", "JavaScript"],
-  ["Python", "Data structures"],
-  ["Java", "C++"],
-  ["JavaScript", "Git"],
-  ["Java", "JavaScript"],
-  ["C++", "Data structures"],
-];

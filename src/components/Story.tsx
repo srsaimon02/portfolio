@@ -18,7 +18,7 @@ export default function Story() {
           className="absolute top-0 bottom-0 left-[9px] md:left-1/2 w-0.5 md:-translate-x-px bg-[linear-gradient(180deg,#1a9cf0_0%,#1a9cf0_var(--stop),rgba(29,29,31,0.12)_calc(var(--stop)+8%))]"
         />
 
-        <ol className="relative flex flex-col gap-9">
+        <ol className="spotlight relative flex flex-col gap-9">
           {story.map((step, i) => {
             const right = i % 2 === 1;
             return (
@@ -35,8 +35,7 @@ export default function Story() {
                 </div>
 
                 <div className={`md:row-start-1 flex ${right ? "md:col-start-3 md:justify-start" : "md:col-start-1 md:justify-end"}`}>
-                  <article className="glass w-full max-w-[440px] px-[30px] py-7 rounded-3xl">
-                    <div className="flex items-center gap-2.5 mb-2.5">
+                  <article className="glass spotlight-item w-full max-w-[440px] px-[30px] py-7 rounded-3xl">                    <div className="flex items-center gap-2.5 mb-2.5">
                       {step.now && (
                         <span className="px-2.5 py-1 rounded-full bg-brand-blue text-white text-[13px] font-semibold">Now</span>
                       )}

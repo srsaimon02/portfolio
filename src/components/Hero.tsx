@@ -19,11 +19,11 @@ export default function Hero() {
 
         <div>
           <h1 className="flex items-center gap-[0.22em] text-[clamp(56px,8vw,96px)] font-bold tracking-[-0.04em] leading-none">
-            <Image src="/logo.svg" alt="" width={94} height={62} priority className="h-[0.65em] w-auto" />
+            <Image src="/logo_animated.svg" alt="" width={94} height={62} priority className="h-[0.65em] w-auto" />
             Saimon
           </h1>
           <p className="max-w-[600px] mt-6 text-[clamp(18px,2vw,24px)] font-semibold leading-tight">
-            Third-year computer science student, rebuilding my foundations one project at a time.
+            Final-year Computer Science student at the University of Nottingham.
           </p>
         </div>
 

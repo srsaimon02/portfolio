@@ -1,10 +1,10 @@
 "use client";
- 
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects, toneClasses } from "@/data/projects";
- 
+
 function Arrow({ flip }: { flip?: boolean }) {
   return (
     <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -12,11 +12,11 @@ function Arrow({ flip }: { flip?: boolean }) {
     </svg>
   );
 }
- 
+
 export default function Projects() {
   const rowRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: true, end: true });
- 
+
   useEffect(() => {
     const row = rowRef.current;
     if (!row) return;
@@ -33,7 +33,7 @@ export default function Projects() {
       window.removeEventListener("resize", update);
     };
   }, []);
- 
+
   const move = (direction: number) => {
     const row = rowRef.current;
     const card = row?.firstElementChild as HTMLElement | null;
@@ -41,10 +41,10 @@ export default function Projects() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     row.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: still ? "auto" : "smooth" });
   };
- 
+
   const navButton =
     "glass size-12 flex items-center justify-center rounded-full transition-opacity disabled:opacity-35 disabled:cursor-default cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
- 
+
   return (
     <section id="projects" className="relative py-16 md:py-20">
       <div className="mx-auto w-[min(1200px,100%-40px)] flex flex-wrap justify-between items-end gap-6 mb-8 md:mb-10">
@@ -63,16 +63,16 @@ export default function Projects() {
           </button>
         </div>
       </div>
- 
+
       <div
         ref={rowRef}
-        className="flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-[max(20px,calc((100%-1200px)/2))] scroll-px-[max(20px,calc((100%-1200px)/2))] pt-2.5 pb-8"
+        className="spotlight flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-[max(20px,calc((100%-1200px)/2))] scroll-px-[max(20px,calc((100%-1200px)/2))] pt-2.5 pb-8"
       >
         {projects.map((project) => (
           <Link
             key={project.slug}
             href={`/projects/${project.slug}`}
-            className="glass group flex-none w-[min(440px,calc(100vw-56px))] snap-start flex flex-col p-3.5 rounded-[28px] transition-transform duration-350 ease-[cubic-bezier(.34,1.56,.64,1)] hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
+            className="glass spotlight-item group flex-none w-[min(440px,calc(100vw-56px))] snap-start flex flex-col p-3.5 rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
           >
             <Image
               src={project.image.src}
@@ -109,4 +109,3 @@ export default function Projects() {
     </section>
   );
 }
- 
