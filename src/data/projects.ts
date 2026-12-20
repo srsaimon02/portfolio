@@ -27,6 +27,7 @@ export type Project = {
   tech: string[];
   cta: string;
   image: Picture;
+  hero?: Picture;
   facts: { label: string; value: string }[];
   video?: { src: string; poster: string; caption: string };
   sections: Section[];
@@ -63,7 +64,7 @@ export const projects: Project[] = [
     ],
     video: {
       src: "/projects/jcb/demo.mp4",
-      poster: "/projects/jcb/poster.jpg",
+      poster: "/projects/jcb/card.jpg",
       caption: "Our demo video, no sound. Left, a scale model of the Fastrac. Right, what the phone sees.",
     },
     sections: [
