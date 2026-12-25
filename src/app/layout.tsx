@@ -3,7 +3,7 @@ import "./globals.css";
  
 export const metadata: Metadata = {
   title: "Saimon",
-  description: "Saimon Sadequr Rahman, final-year computer science student at the University of Nottingham. Story, projects, resume and contact.",
+  description: "Saimon Sadequr Rahman, final-year computer science student at the University of Nottingham. Projects and resume.",
   icons: { icon: "/logo.svg" },
 };
  
