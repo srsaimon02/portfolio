@@ -46,6 +46,43 @@
   }
 }
 
+@utility plate {
+  @apply relative isolate px-6 py-3.5 text-lg font-semibold leading-tight text-white transition-transform duration-150;
+  @apply hover:translate-[3px] active:translate-[6px];
+  @apply focus-visible:outline-3 focus-visible:outline-offset-[12px] focus-visible:outline-brand-blue;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--plate);
+    transform: skewX(-17.8deg);
+    box-shadow:
+      1px 1px var(--plate-edge), 2px 2px var(--plate-edge), 3px 3px var(--plate-edge),
+      4px 4px var(--plate-edge), 5px 5px var(--plate-edge), 6px 6px var(--plate-edge);
+    transition: box-shadow 150ms;
+  }
+
+  &:hover::before {
+    box-shadow: 1px 1px var(--plate-edge), 2px 2px var(--plate-edge), 3px 3px var(--plate-edge);
+  }
+
+  &:active::before {
+    box-shadow: none;
+  }
+}
+
+@utility plate-red {
+  --plate: #d11a2a;
+  --plate-edge: #8e0f1b;
+}
+
+@utility plate-navy {
+  --plate: #0f2a50;
+  --plate-edge: #050f20;
+}
+
 @utility focus-ring {
   @apply focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-blue;
 }
