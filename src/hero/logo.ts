@@ -1,4 +1,6 @@
+import * as CANNON from "cannon-es";
 import * as THREE from "three";
+import { LOOSE } from "./physics";
 
 type Point = [number, number];
 
@@ -33,20 +35,17 @@ const drawing: { color: string; layer: number; points: Point[] }[] = [
   { color: "#c41525", layer: 4, points: [[425, 318], [465, 272], [492, 310], [448, 368]] },
 ];
 
-function createPiece({ color, layer, points }: (typeof drawing)[number]) {
-  const corners = points.map(
-    ([x, y]) => new THREE.Vector2((x - CENTRE.x) * SCALE, (CENTRE.y - y) * SCALE),
-  );
-  const middle = new THREE.Vector2();
-  corners.forEach((corner) => middle.add(corner));
-  middle.divideScalar(corners.length);
+export type Piece = {
+  mesh: THREE.Mesh;
+  body: CANNON.Body;
+  home: THREE.Vector3;
+  state: "placed" | "loose" | "carried";
+  looseFor: number;
+};
 
-  corners.forEach((corner) => {
-    corner.sub(middle);
-    corner.setLength(corner.length() - BEVEL);
-  });
-
-  const geometry = new THREE.ExtrudeGeometry(new THREE.Shape(corners), {
+function createMesh(corners: THREE.Vector2[], color: string) {
+  const outline = corners.map((corner) => corner.clone().setLength(corner.length() - BEVEL));
+  const geometry = new THREE.ExtrudeGeometry(new THREE.Shape(outline), {
     depth: DEPTH - BEVEL * 2,
     bevelSize: BEVEL,
     bevelThickness: BEVEL,
@@ -57,14 +56,52 @@ function createPiece({ color, layer, points }: (typeof drawing)[number]) {
     geometry,
     new THREE.MeshStandardMaterial({ color, roughness: 0.32, metalness: 0.05 }),
   );
-  mesh.position.set(middle.x, middle.y, (layer - 2.6) * (DEPTH + 0.02));
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return mesh;
 }
 
+function createBody(corners: THREE.Vector2[]) {
+  const count = corners.length;
+  const back = corners.map(({ x, y }) => new CANNON.Vec3(x, y, -DEPTH / 2));
+  const front = corners.map(({ x, y }) => new CANNON.Vec3(x, y, DEPTH / 2));
+
+  const indices = corners.map((_, i) => i);
+  const sides = indices.map((i) => {
+    const next = (i + 1) % count;
+    return [i, next, next + count, i + count];
+  });
+  const faces = [indices.toReversed(), indices.map((i) => i + count), ...sides];
+
+  return new CANNON.Body({
+    mass: Math.max(0.25, THREE.ShapeUtils.area(corners) * 0.35),
+    shape: new CANNON.ConvexPolyhedron({ vertices: [...back, ...front], faces }),
+    linearDamping: 0.1,
+    angularDamping: 0.25,
+    collisionFilterGroup: LOOSE,
+  });
+}
+
+function createPiece({ color, layer, points }: (typeof drawing)[number]): Piece {
+  const corners = points.map(
+    ([x, y]) => new THREE.Vector2((x - CENTRE.x) * SCALE, (CENTRE.y - y) * SCALE),
+  );
+  if (THREE.ShapeUtils.isClockWise(corners)) corners.reverse();
+
+  const middle = new THREE.Vector2();
+  corners.forEach((corner) => middle.add(corner));
+  middle.divideScalar(corners.length);
+  corners.forEach((corner) => corner.sub(middle));
+
+  return {
+    mesh: createMesh(corners, color),
+    body: createBody(corners),
+    home: new THREE.Vector3(middle.x, middle.y, (layer - 2.6) * (DEPTH + 0.02)),
+    state: "placed",
+    looseFor: 0,
+  };
+}
+
 export function createLogo() {
-  const logo = new THREE.Group();
-  logo.add(...drawing.map(createPiece));
-  return logo;
+  return drawing.map(createPiece);
 }

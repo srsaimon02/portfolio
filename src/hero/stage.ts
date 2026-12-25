@@ -5,7 +5,7 @@ export function createStage(section: HTMLElement, spot: HTMLElement) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.shadowMap.enabled = true;
-  renderer.domElement.className = "absolute inset-0 size-full";
+  renderer.domElement.className = "absolute inset-0 size-full touch-pan-y";
   section.append(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -46,7 +46,13 @@ export function createStage(section: HTMLElement, spot: HTMLElement) {
       full.left - frame.left, full.top - frame.top,
       full.width, full.height,
     );
+    camera.updateMatrixWorld();
     renderer.setSize(full.width, full.height, false);
+  }
+
+  function edge(side: -1 | 1) {
+    const ray = new THREE.Vector3(side, -0.5, 0.5).unproject(camera).sub(camera.position);
+    return camera.position.x - (ray.x * camera.position.z) / ray.z;
   }
 
   function dispose() {
@@ -54,5 +60,5 @@ export function createStage(section: HTMLElement, spot: HTMLElement) {
     renderer.domElement.remove();
   }
 
-  return { renderer, scene, camera, resize, dispose };
+  return { renderer, scene, camera, resize, edge, dispose };
 }
