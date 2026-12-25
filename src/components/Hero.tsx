@@ -1,40 +1,27 @@
 import Image from "next/image";
 import NavBar from "./NavBar";
-import SkillConstellation from "./SkillConstellation";
 
 export default function Hero() {
   return (
-    <header className="relative min-h-svh grid grid-rows-[1fr_auto] bg-paper overflow-hidden pt-24 pb-10 md:pb-14">
-
-      <div aria-hidden="true" className="absolute left-[8%] -top-5 w-[760px] h-[640px] rounded-full bg-[radial-gradient(circle,rgba(26,156,240,0.62),rgba(26,156,240,0.18)_45%,transparent_72%)] blur-[40px] animate-drift-a motion-reduce:animate-none" />
-      <div aria-hidden="true" className="absolute left-[47%] top-[150px] w-[740px] h-[620px] rounded-full bg-[radial-gradient(circle,rgba(214,40,52,0.46),rgba(214,40,52,0.12)_45%,transparent_72%)] blur-[40px] animate-drift-b motion-reduce:animate-none" />
-
+    <header className="relative min-h-svh overflow-hidden bg-paper">
       <NavBar />
 
-      <div className="relative z-10">
-        <SkillConstellation />
-      </div>
-
-      <div className="relative z-10 mx-auto w-[min(1200px,100%-40px)] flex flex-wrap justify-between items-end gap-x-10 gap-y-6">
-
+      <div className="relative mx-auto flex min-h-svh w-[min(1200px,100%-40px)] flex-col gap-12 pt-28 pb-12 md:flex-row md:items-center md:justify-between md:py-24">
         <div>
-          <h1 className="flex items-center gap-[0.22em] text-[clamp(56px,8vw,96px)] font-bold tracking-[-0.04em] leading-none">
-            <Image src="/logo_animated.svg" alt="" width={94} height={62} priority className="h-[0.65em] w-auto" />
-            Saimon
-          </h1>
-          <p className="max-w-[600px] mt-6 text-[clamp(18px,2vw,24px)] font-semibold leading-tight">
-            Final-year Computer Science student at the University of Nottingham.
+          <h1 className="text-[clamp(48px,5.5vw,76px)] font-bold leading-none tracking-[-0.04em]">Saimon</h1>
+          <p className="mt-4 text-[clamp(17px,1.5vw,20px)] leading-snug text-muted">
+            Final-year Computer Science,
+            <br />
+            University of Nottingham
           </p>
+
+          <div className="mt-9 ml-2 flex flex-wrap gap-x-8 gap-y-4">
+            <a href="#projects" className="plate plate-red">See my work</a>
+            <a href="/saimon-rahman-cv.pdf" className="plate plate-navy">CV</a>
+          </div>
         </div>
 
-        <div className="flex gap-4">
-          <a href="mailto:srs.saimon02@gmail.com" className="px-[22px] py-3 rounded-full border border-ink text-[17px] leading-tight whitespace-nowrap transition-colors hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-blue">
-            Get in touch
-          </a>
-          <a href="#resume" className="px-[22px] py-3 rounded-full border border-ink bg-ink text-white text-[17px] leading-tight whitespace-nowrap transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-blue">
-            View resume
-          </a>
-        </div>
+        <Image src="/logo.svg" alt="" width={560} height={560} loading="eager" className="m-auto w-[min(78%,38svh)] md:mr-0 md:w-[min(46%,62svh)]" />
       </div>
     </header>
   );
