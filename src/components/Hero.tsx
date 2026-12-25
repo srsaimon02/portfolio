@@ -7,8 +7,7 @@ export default function Hero() {
       <HeroScene />
       <NavBar />
 
-      <div className="pointer-events-none relative mx-auto flex min-h-svh w-[min(1200px,100%-40px)] flex-col pt-28 md:justify-center md:pt-0">
-        <h1 className="text-[clamp(48px,5.5vw,76px)] font-bold leading-none tracking-[-0.04em]">Saimon</h1>
+      <div className="pointer-events-none relative mx-auto flex min-h-svh w-[min(1200px,100%-40px)] flex-col justify-end pb-[8svh] lg:justify-center lg:pb-0">        <h1 className="text-[clamp(48px,5.5vw,76px)] font-bold leading-none tracking-[-0.04em]">Saimon</h1>
         <p className="mt-4 text-[clamp(17px,1.5vw,20px)] leading-snug text-muted">
           Final-year Computer Science,
           <br />

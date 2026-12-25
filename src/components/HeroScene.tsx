@@ -23,7 +23,6 @@ export default function HeroScene() {
 
   return (
     <div ref={section} aria-hidden="true" className="absolute inset-0">
-      <div ref={spot} className="absolute inset-x-0 bottom-0 h-[55%] md:left-auto md:h-full md:w-[64%]" />
-    </div>
+      <div ref={spot} className="absolute inset-x-0 top-16 h-[55%] lg:top-0 lg:left-auto lg:h-full lg:w-[64%]" />    </div>
   );
 }
