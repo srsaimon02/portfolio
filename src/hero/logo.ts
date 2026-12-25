@@ -39,7 +39,8 @@ export type Piece = {
   mesh: THREE.Mesh;
   body: CANNON.Body;
   home: THREE.Vector3;
-  loose: boolean;
+  state: "placed" | "loose" | "carried";
+  looseFor: number;
 };
 
 function createMesh(corners: THREE.Vector2[], color: string) {
@@ -96,7 +97,8 @@ function createPiece({ color, layer, points }: (typeof drawing)[number]): Piece 
     mesh: createMesh(corners, color),
     body: createBody(corners),
     home: new THREE.Vector3(middle.x, middle.y, (layer - 2.6) * (DEPTH + 0.02)),
-    loose: false,
+    state: "placed",
+    looseFor: 0,
   };
 }
 

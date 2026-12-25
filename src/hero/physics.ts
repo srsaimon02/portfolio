@@ -4,6 +4,7 @@ export const STEP = 1 / 120;
 export const LOOSE = 1;
 export const WALL = 2;
 export const PLACED = 4;
+export const ROBOT = 8;
 
 export function createPhysics() {
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -14, 0) });

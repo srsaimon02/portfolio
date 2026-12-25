@@ -1,11 +1,18 @@
 import * as THREE from "three";
+import type { Nxtiii } from "nxtiii";
 import type { Piece } from "./logo";
 
 const TOP_SPEED = 15;
 
-export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, pieces: Piece[]) {
+export function createGrab(
+  canvas: HTMLCanvasElement,
+  camera: THREE.Camera,
+  pieces: Piece[],
+  nxtiii: Nxtiii,
+) {
   const raycaster = new THREE.Raycaster();
   const plane = new THREE.Plane();
+  const front = new THREE.Plane(new THREE.Vector3(0, 0, 1), -1.6);
   const offset = new THREE.Vector3();
   const target = new THREE.Vector3();
   const point = new THREE.Vector3();
@@ -20,22 +27,25 @@ export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, piec
     raycaster.setFromCamera(pointer, camera);
   }
 
-  function findPiece() {
-    const hit = raycaster.intersectObjects(pieces.map((piece) => piece.mesh))[0];
-    const piece = pieces.find(({ mesh }) => mesh === hit?.object);
-    return piece && { piece, point: hit.point };
+  function findHit() {
+    const hit = raycaster.intersectObjects([...pieces.map(({ mesh }) => mesh), nxtiii.object])[0];
+    return hit && { piece: pieces.find(({ mesh }) => mesh === hit.object), point: hit.point };
   }
 
   canvas.addEventListener("pointerdown", (event) => {
     aim(event);
-    const found = findPiece();
-    if (!found) return;
+    const hit = findHit();
+    if (!hit) return;
+    if (!hit.piece) {
+      nxtiii.poked();
+      return;
+    }
 
-    held = found.piece;
-    held.loose = true;
-    offset.copy(found.point).sub(held.mesh.position);
+    held = hit.piece;
+    held.state = "loose";
+    offset.copy(hit.point).sub(held.mesh.position);
     target.copy(held.mesh.position);
-    plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), found.point);
+    plane.setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()), hit.point);
     canvas.setPointerCapture(event.pointerId);
     canvas.style.cursor = "grabbing";
   });
@@ -43,7 +53,7 @@ export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, piec
   canvas.addEventListener("pointermove", (event) => {
     aim(event);
     if (!held) {
-      canvas.style.cursor = findPiece() ? "grab" : "";
+      canvas.style.cursor = findHit() ? "grab" : "";
       return;
     }
     if (raycaster.ray.intersectPlane(plane, point)) {
@@ -58,7 +68,9 @@ export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, piec
     const speed = velocity.length();
     if (speed > TOP_SPEED) velocity.scale(TOP_SPEED / speed, velocity);
     if (speed > 3) angularVelocity.set(velocity.y * 0.3, velocity.x * 0.3, -velocity.x * 0.4);
+    held.looseFor = 0;
     held = null;
+    nxtiii.feel("annoyed", 1.5);
     canvas.style.cursor = "";
   }
   canvas.addEventListener("pointerup", release);
@@ -68,7 +80,7 @@ export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, piec
     "touchstart",
     (event) => {
       aim(event.touches[0]);
-      if (findPiece()) event.preventDefault();
+      if (findHit()) event.preventDefault();
     },
     { passive: false },
   );
@@ -84,5 +96,10 @@ export function createGrab(canvas: HTMLCanvasElement, camera: THREE.Camera, piec
     angularVelocity.scale(0.93, angularVelocity);
   }
 
-  return { update, isHolding: (piece: Piece) => piece === held };
+  function toWorld(event: PointerEvent, result: THREE.Vector3) {
+    aim(event);
+    raycaster.ray.intersectPlane(front, result);
+  }
+
+  return { update, toWorld, held: () => held };
 }
