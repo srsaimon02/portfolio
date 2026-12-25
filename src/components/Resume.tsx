@@ -39,7 +39,7 @@ export default function Resume() {
             <a href={contact.cv} download className="plate plate-red mt-8 ml-2 inline-block">Download PDF</a>
           </div>
           <Image
-            src="/portrait.webp"
+            src="/saimon-portrait.webp"
             alt="Saimon in a dark knitted jumper"
             width={731}
             height={1433}
