@@ -3,18 +3,11 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { projects } from "@/data/projects";
+import Arrow from "./Arrow";
 import CardPile from "./CardPile";
+import { stripes } from "./stripes";
 
 const SLIDE_OUT = 260;
-const stripes = ["bg-[#6b7f96]", "bg-[#94a8bc]", "bg-[#c3d0dc]"];
-
-function Arrow({ flip }: { flip?: boolean }) {
-  return (
-    <svg aria-hidden="true" className="size-6 md:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-      <path d={flip ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
-    </svg>
-  );
-}
 
 export default function Projects() {
   const [front, setFront] = useState(0);
