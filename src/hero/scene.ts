@@ -5,6 +5,7 @@ import { createBuilder } from "./builder";
 import { createGrab } from "./grab";
 import { createLogo, type Piece } from "./logo";
 import { createPhysics, LOOSE, PLACED, ROBOT, STEP, WALL } from "./physics";
+import { createSilhouette } from "./silhouette";
 import { createStage } from "./stage";
 
 type CollideEvent = { body: CANNON.Body; contact: CANNON.ContactEquation };
@@ -23,7 +24,7 @@ function steer({ body }: Piece, target: THREE.Vector3, pull: number) {
   );
 }
 
-export function createHeroScene(section: HTMLElement, spot: HTMLElement) {
+export function createHeroScene(section: HTMLElement, spot: HTMLElement, lightText: HTMLElement) {
   const { renderer, scene, camera, resize, edge, dispose } = createStage(section, spot);
   const { world, setEdges } = createPhysics();
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -46,6 +47,7 @@ export function createHeroScene(section: HTMLElement, spot: HTMLElement) {
 
   const builder = createBuilder(nxtiii, pieces, centre, calm);
   const grab = createGrab(renderer.domElement, camera, pieces, nxtiii);
+  const silhouette = createSilhouette(camera, [nxtiii.object, ...pieces.map(({ mesh }) => mesh)], lightText);
   scene.add(nxtiii.object, builder.beam);
 
   for (const piece of pieces) {
@@ -130,10 +132,12 @@ export function createHeroScene(section: HTMLElement, spot: HTMLElement) {
     }
     builder.drawBeam();
     renderer.render(scene, camera);
+    silhouette.update();
   }
 
   function fit() {
     resize();
+    silhouette.resize();
     const left = edge(-1);
     const right = edge(1);
     setEdges(left, right);

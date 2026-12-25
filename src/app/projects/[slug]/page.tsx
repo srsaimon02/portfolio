@@ -21,7 +21,7 @@ export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
       <div aria-hidden="true" className="absolute -left-[200px] -top-[100px] w-[860px] h-[640px] rounded-full bg-[radial-gradient(circle,rgba(26,156,240,0.42),transparent_70%)] blur-[40px]" />
       <div aria-hidden="true" className="absolute -right-[200px] top-[900px] w-[760px] h-[640px] rounded-full bg-[radial-gradient(circle,rgba(214,40,52,0.26),transparent_70%)] blur-[40px]" />
 
-      <NavBar />
+      <NavBar current="Work" />
 
       <Suspense fallback={<ProjectSkeleton />}>
         <ProjectDetails params={params} />

@@ -118,7 +118,11 @@ html {
 }
 
 section[id] {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 64px;
+
+  @variant lg {
+    scroll-margin-top: 24px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
