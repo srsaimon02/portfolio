@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
  
 const links = [
-  { label: "Projects", href: "/#projects" },
+  { label: "Work", href: "/#work" },
   { label: "Resume", href: "/#resume" },
   { label: "Story", href: "/#story" },
 ];

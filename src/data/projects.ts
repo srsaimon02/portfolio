@@ -26,6 +26,7 @@ export type Project = {
   tags: Tag[];
   tech: string[];
   cta: string;
+  card: { name: string; where: string; madeWith: string };
   image: Picture;
   hero?: Picture;
   facts: { label: string; value: string }[];
@@ -49,6 +50,7 @@ export const projects: Project[] = [
     ],
     tech: ["Android", "Java", "Vuforia", "Figma", "JUnit"],
     cta: "Read more",
+    card: { name: "JCB Fastrac", where: "Best group project, 2025", madeWith: "Java, Android, Vuforia" },
     image: {
       src: "/projects/jcb/card.jpg",
       alt: "A phone showing the wiring harness overlaid on a scale model of the JCB Fastrac",
@@ -143,6 +145,7 @@ export const projects: Project[] = [
     ],
     tech: ["Python", "Azure Quantum Resource Estimator", "Jupyter"],
     cta: "Read more",
+    card: { name: "Quantum deadline", where: "Dissertation, in progress", madeWith: "Python, Azure Quantum" },
     image: {
       src: "/projects/quantum/mosca.svg",
       alt: "Mosca's inequality, x plus y is greater than z: migration time plus data shelf life outlasting the "+
@@ -228,6 +231,7 @@ export const projects: Project[] = [
     ],
     tech: ["Research", "Ethics", "Critical thinking", "Debate"],
     cta: "Read more",
+    card: { name: "Sustainability", where: "Computing ethics, 2026", madeWith: "Research and debate" },
     image: {
       src: "/projects/sustainability/card.svg",
       alt: "Timeline: CFC ozone warning in 1974, Montreal Protocol in 1987, bans by 1995. Thirteen years of growing use before the first limits.",

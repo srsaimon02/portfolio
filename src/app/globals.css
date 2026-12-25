@@ -11,6 +11,13 @@
   --animate-drift-a: drift-a 14s ease-in-out infinite alternate;
   --animate-drift-b: drift-b 17s ease-in-out infinite alternate;
 
+  --animate-appear: appear 350ms ease-out;
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
   @keyframes drift-a {
     to {
       transform: translate(80px, 50px);
@@ -57,7 +64,7 @@
     inset: 0;
     z-index: -1;
     background: var(--plate);
-    transform: skewX(-17.8deg);
+    transform: var(--plate-slant, skewX(-17.8deg));
     box-shadow:
       1px 1px var(--plate-edge), 2px 2px var(--plate-edge), 3px 3px var(--plate-edge),
       4px 4px var(--plate-edge), 5px 5px var(--plate-edge), 6px 6px var(--plate-edge);
@@ -71,6 +78,10 @@
   &:active::before {
     box-shadow: none;
   }
+}
+
+@utility plate-side {
+  --plate-slant: skewY(17.8deg);
 }
 
 @utility plate-red {

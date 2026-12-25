@@ -1,110 +1,102 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { projects, toneClasses } from "@/data/projects";
+import { projects } from "@/data/projects";
+import CardPile from "./CardPile";
+
+const SLIDE_OUT = 260;
+const stripes = ["bg-[#6b7f96]", "bg-[#94a8bc]", "bg-[#c3d0dc]"];
 
 function Arrow({ flip }: { flip?: boolean }) {
   return (
-    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <svg aria-hidden="true" className="size-6 md:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
       <path d={flip ? "M15 5l-7 7 7 7" : "M9 5l7 7-7 7"} />
     </svg>
   );
 }
 
 export default function Projects() {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: true });
+  const [front, setFront] = useState(0);
+  const [leaving, setLeaving] = useState<{ index: number; side: number } | null>(null);
+  const firstTap = useRef(false);
 
   useEffect(() => {
-    const row = rowRef.current;
-    if (!row) return;
-    const update = () =>
-      setEdges({
-        start: row.scrollLeft <= 4,
-        end: row.scrollLeft + row.clientWidth >= row.scrollWidth - 4,
-      });
-    update();
-    row.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      row.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
+    if (!leaving) return;
+    const timer = setTimeout(() => setLeaving(null), SLIDE_OUT);
+    return () => clearTimeout(timer);
+  }, [leaving]);
 
-  const move = (direction: number) => {
-    const row = rowRef.current;
-    const card = row?.firstElementChild as HTMLElement | null;
-    if (!row || !card) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: still ? "auto" : "smooth" });
-  };
+  function show(index: number, side = index > front ? -1 : 1) {
+    if (index === front) return;
+    setLeaving({ index: front, side });
+    setFront(index);
+  }
 
-  const navButton =
-    "glass size-12 flex items-center justify-center rounded-full transition-opacity disabled:opacity-35 disabled:cursor-default cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue";
+  function swipe(step: 1 | -1) {
+    show((front + step + projects.length) % projects.length, -step);
+  }
+
+  const { name, where, madeWith } = projects[front].card;
+  const arrow = "plate plate-red plate-side grid h-20 w-11 cursor-pointer place-items-center p-0 md:h-28 md:w-16";
 
   return (
-    <section id="projects" className="relative py-16 md:py-20">
-      <div className="mx-auto w-[min(1200px,100%-40px)] flex flex-wrap justify-between items-end gap-6 mb-8 md:mb-10">
+    <section id="work" className="relative overflow-clip py-20 lg:py-28">
+      <div className="mx-auto grid w-[min(1200px,100%-40px)] items-center gap-12 lg:grid-cols-[1fr_1.9fr]">
         <div>
-          <h2 className="text-[clamp(40px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.03em]">Projects</h2>
-          <p className="max-w-[560px] mt-3 text-[19px] text-body">
-            Things I have built at university and on my own. Pick one to read how it came together.
-          </p>
+          <h2 className="text-[clamp(36px,4vw,48px)] font-bold leading-none tracking-[-0.035em]">Work</h2>
+          <ul className="mt-6 -ml-3.5">
+            {projects.map((project, index) => (
+              <li key={project.slug}>
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className={`focus-ring flex min-h-12 w-fit items-center rounded-2xl px-3.5 text-[21px] font-semibold tracking-[-0.015em] transition-colors ${index === front ? "bg-white shadow-[0_2px_14px_rgba(0,0,0,0.08)]" : ""}`}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "touch") show(index);
+                  }}
+                  onPointerDown={(event) => {
+                    firstTap.current = event.pointerType === "touch" && index !== front;
+                  }}
+                  onFocus={(event) => {
+                    if (event.currentTarget.matches(":focus-visible")) show(index);
+                  }}
+                  onClick={(event) => {
+                    if (!firstTap.current) return;
+                    firstTap.current = false;
+                    event.preventDefault();
+                    show(index);
+                  }}
+                >
+                  {project.card.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className={`gap-3 ${edges.start && edges.end ? "hidden" : "flex"}`}>
-          <button type="button" aria-label="Previous project" onClick={() => move(-1)} disabled={edges.start} className={navButton}>
+
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-x-5 gap-y-10 md:gap-x-9">
+          <button type="button" aria-label="Previous project" onClick={() => swipe(-1)} className={arrow}>
             <Arrow flip />
           </button>
-          <button type="button" aria-label="Next project" onClick={() => move(1)} disabled={edges.end} className={navButton}>
+          <CardPile projects={projects} front={front} leaving={leaving} onSwipe={swipe} />
+          <button type="button" aria-label="Next project" onClick={() => swipe(1)} className={arrow}>
             <Arrow />
           </button>
-        </div>
-      </div>
 
-      <div
-        ref={rowRef}
-        className="spotlight flex gap-6 overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden px-[max(20px,calc((100%-1200px)/2))] scroll-px-[max(20px,calc((100%-1200px)/2))] pt-2.5 pb-8"
-      >
-        {projects.map((project) => (
-          <Link
-            key={project.slug}
-            href={`/projects/${project.slug}`}
-            className="glass spotlight-item group flex-none w-[min(440px,calc(100vw-56px))] snap-start flex flex-col p-3.5 rounded-[28px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-blue"
-          >
-            <Image
-              src={project.image.src}
-              alt={project.image.alt}
-              width={project.image.width}
-              height={project.image.height}
-              sizes="440px"
-              className="w-full aspect-[16/10] object-cover rounded-[18px]"
-            />
-            <div className="flex flex-col flex-1 gap-3 px-3 pt-5 pb-2.5">
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag.label} className={`px-[11px] py-[5px] rounded-full text-[13px] font-semibold ${toneClasses[tag.tone]}`}>
-                    {tag.label}
-                  </span>
-                ))}
+          <div aria-live="polite" className="col-start-2 grid gap-4">
+            {[name, where, madeWith].map((text, line) => (
+              <div key={line}>
+                <p
+                  key={text}
+                  className={`animate-appear text-[clamp(17px,1.7vw,22px)] leading-snug motion-reduce:animate-none ${line === 0 ? "font-semibold" : "text-muted"}`}
+                >
+                  {text}
+                </p>
+                <div aria-hidden="true" className={`mt-1.5 h-2.5 skew-x-[45deg] ${stripes[line]}`} />
               </div>
-              <h3 className="text-2xl font-semibold leading-[1.15] tracking-[-0.01em]">{project.title}</h3>
-              <p className="text-base leading-normal text-body">{project.summary}</p>
-              <ul className="flex flex-wrap gap-1.5">
-                {project.tech.map((item) => (
-                  <li key={item} className="px-[11px] py-[5px] rounded-full bg-ink/6 text-[13px]">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-auto pt-2 text-base font-semibold text-[#0a62a8]">
-                {project.cta} <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
-              </p>
-            </div>
-          </Link>
-        ))}
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
