@@ -18,11 +18,50 @@ export type Project = {
   card: { name: string; where: string; madeWith: string };
   image: Picture;
   video?: { src: string; poster: string; label: string };
+  embed?: { src: string; title: string };
   tools: string;
   sections: Section[];
 };
 
 export const projects: Project[] = [
+  {
+    slug: "job-hopper-embed",
+    title: "Job Hopper",
+    summary: "Attempts to guess your job based on your answers to a few questions.",
+    card: { name: "Job Hopper", where: "GameLake", madeWith: "TypeScript, React, Next.js" },
+    image: {
+      src: "/projects/hopper/hopper.jpg",
+      alt: "A screenshot of Job hopper home page",
+      width: 1694,
+      height: 960,
+    },
+    tools: "TypeScript, React, Next.js, Tailwind CSS",
+    embed: {
+      src: "https://gamelake.com/embed/jobhopper/?lang=en&theme=light",
+      title: "Job Hopper – GameLake",
+    },
+    sections: [],
+  },
+
+  {
+    slug: "guessometer",
+    title: "Guessometer",
+    summary: "A number guessing game with a new question every day and a thermometer that shows how close you are.",
+    card: { name: "Guessometer", where: "GameLake", madeWith: "TypeScript, React, Vite" },
+    image: {
+      src: "/projects/guessometer/card.jpg",
+      alt: "The Guessometer start screen, with a smiling thermometer next to the Play button",
+      width: 1600,
+      height: 1000,
+    },
+    tools: "TypeScript, React, Vite, CSS",
+    embed: {
+      src: "https://gamelake.com/embed/guessometer/?lang=en&theme=light&accent=1fd1c1",
+      title: "Guessometer – GameLake",
+    },
+    sections: [],
+  },
+
   {
     slug: "jcb-ar-fault-finder",
     title: "JCB Fastrac AR Harness Analysis",
@@ -199,3 +238,5 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+
