@@ -12,7 +12,7 @@ export async function ProjectDetails({ params }: { params: Promise<{ slug: strin
   const index = projects.findIndex((p) => p.slug === slug);
   if (index === -1) notFound();
 
-  const { card, image, video, tools, sections } = projects[index];
+  const { card, image, video, embed, tools, sections } = projects[index];
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
 
@@ -29,7 +29,19 @@ export async function ProjectDetails({ params }: { params: Promise<{ slug: strin
           <div aria-hidden="true" className="absolute inset-0 rotate-[-3deg] bg-[#0a1f3d] shadow-[4px_4px_#050f20]" />
           <div aria-hidden="true" className="absolute inset-0 rotate-[3deg] bg-[#0f8fe8] shadow-[4px_4px_#0a62a8]" />
           <div className="relative bg-[#1aa0f0] p-2 shadow-[1px_1px_#0b6fae,2px_2px_#0b6fae,3px_3px_#0b6fae,4px_4px_#0b6fae] md:p-2.5">
-            {video ? (
+            {embed ? (
+              <div className="@container">
+                <iframe
+                  src={embed.src}
+                  title={embed.title}
+                  allow="fullscreen; autoplay"
+                  className="block h-[608px] w-full bg-white @min-[641px]:h-[624px]"
+                />
+                <p className="pt-2 text-center text-[15px] text-ink">
+                  Play more free games at <a href="https://gamelake.com/" className="focus-ring font-semibold underline">GameLake</a>
+                </p>
+              </div>
+            ) : video ? (
               <video autoPlay muted controls playsInline poster={video.poster} aria-label={video.label} className="aspect-video w-full bg-ink object-cover">
                 <source src={video.src} type="video/mp4" />
               </video>
